@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkVibe | Empowering Ethiopian Business via Odoo</title>
+    <style>
+        /* Modern Reset & Variables */
+        :root {
+            --primary: #0F172A; /* Deep Corporate Slate */
+            --secondary: #7C3AED; /* Vibe Purple */
+            --accent-gold: #F59E0B; /* Ethiopian Gold accent */
+            --accent-green: #10B981; /* Ethiopian Green accent */
+            --text-dark: #334155;
+            --text-light: #F8FAFC;
+            --bg-light: #F1F5F9;
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- SMOOTH SCROLL ENTRANCE ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-smooth);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sequential delays for child elements */
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 1001;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #CBD5E1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .partner-badge-nav {
+            background: #714B67; /* Odoo Corporate Purple */
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Hamburger Menu Button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 60%, #1E293B 100%);
+            color: var(--text-light);
+            padding: 11rem 2rem 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-green) 33.3%, var(--accent-gold) 33.3%, var(--accent-gold) 66.6%, #EF4444 66.6%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--accent-gold);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #94A3B8;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: #6D28D9;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.6);
+        }
+
+        .btn-secondary {
+            border: 2px solid #94A3B8;
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+            border-color: white;
+        }
+
+        /* Infinite Scrolling Partner Marquee */
+        .partner-marquee-container {
+            background-color: var(--bg-light);
+            border-bottom: 1px solid #E2E8F0;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 1.5rem 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .marquee-track {
+            display: inline-flex;
+            gap: 4rem;
+            animation: scrollMarquee 25s linear infinite;
+        }
+
+        .partner-marquee-container:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .odoo-logo-mock {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #714B67;
+            letter-spacing: -1px;
+        }
+
+        .divider {
+            color: #CBD5E1;
+            font-size: 1.5rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 7rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-weight: 800;
+        }
+
+        .section-title p {
+            color: #64748B;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: white;
+            padding: 3rem 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.08);
+            border: 1px solid #E2E8F0;
+            transition: var(--transition-smooth);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(124, 58, 237, 0.15);
+            border-color: rgba(124, 58, 237, 0.3);
+            border-top: 5px solid var(--secondary);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--bg-light);
+            padding: 7rem 2rem;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 5rem;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 7rem 2rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #E2E8F0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+            background-color: #F8FAFC;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: #94A3B8;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid #334155;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        .location-badge {
+            color: var(--accent-gold);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- ANIMATED CURSOR CHARACTER (VIBEBUDDY) --- */
+        #vibe-companion {
+            position: fixed;
+            width: 140px;
+            pointer-events: none;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1);
+            transform: translate(-50%, -50%);
+        }
+
+        .companion-avatar {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--secondary), #4C1D95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4);
+            border: 2.5px solid #fff;
+            animation: companionFloat 3s ease-in-out infinite alternate;
+            position: relative;
+        }
+
+        /* Robot Mascot Face */
+        .companion-avatar::before {
+            content: '';
+            width: 30px;
+            height: 12px;
+            background-color: #38BDF8;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #38BDF8;
+            position: absolute;
+            top: 16px;
+        }
+
+        .companion-avatar::after {
+            content: '•   •';
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: bold;
+            position: absolute;
+            top: 6px;
+            letter-spacing: 2px;
+        }
+
+        /* Speech bubble */
+        .companion-bubble {
+            background-color: #1E293B;
+            color: #F8FAFC;
+            padding: 8px 14px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            max-width: 150px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            margin-bottom: 8px;
+            position: relative;
+            opacity: 0;
+            transform: scale(0.8) translateY(10px);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #334155;
+        }
+
+        .companion-bubble.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .companion-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px 6px 0;
+            border-style: solid;
+            border-color: #1E293B transparent;
+            display: block;
+            width: 0;
+        }
+
+        /* --- DIGITAL RECEPTION DESK WIDGET --- */
+        #reception-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 999;
+            font-family: inherit;
+        }
+
+        .reception-btn {
+            background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .reception-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 15px 30px rgba(124, 58, 237, 0.5);
+        }
+
+        .reception-pulse {
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .reception-pulse::after {
+            content: '';
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            position: absolute;
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+        }
+
+        /* Reception Portal Drawer */
+        .reception-drawer {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 360px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(15, 23, 42, 0.15);
+            border: 1px solid #E2E8F0;
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            transform-origin: bottom right;
+            animation: drawerEntry 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .reception-drawer.active {
+            display: flex;
+        }
+
+        .reception-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+
+        .reception-header h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .reception-header p {
+            font-size: 0.85rem;
+            color: #94A3B8;
+        }
+
+        .close-reception {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #94A3B8;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-reception:hover {
+            color: white;
+        }
+
+        /* Reception Dialog Box / Chat Mock */
+        .reception-chat-container {
+            padding: 15px;
+            height: 220px;
+            overflow-y: auto;
+            background-color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-bubble {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            line-height: 1.4;
+        }
+
+        .chat-bubble.bot {
+            background-color: #E2E8F0;
+            color: var(--primary);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .chat-bubble.user {
+            background-color: var(--secondary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .reception-options {
+            padding: 12px 15px;
+            border-top: 1px solid #E2E8F0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: #FFF;
+        }
+
+        .option-btn {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-align: center;
+        }
+
+        .option-btn:hover {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* KEYFRAME ANIMATIONS */
+        @keyframes companionFloat {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-8px) rotate(3deg); }
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.33); opacity: 1; }
+            80%, 100% { opacity: 0; }
+        }
+
+        @keyframes drawerEntry {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes scrollMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: rgba(15, 23, 42, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                gap: 3rem;
+                transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+                box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            /* Hamburger transform animation */
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 6px);
+            }
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -6px);
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .about-container {
+                flex-direction: column;
+            }
+
+            #vibe-companion {
+                display: none; /* Hide cursor follow mascot on mobile touch screen */
+            }
+
+            .reception-drawer {
+                width: 310px;
+                right: -10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Link<span>Vibe</span></a>
+            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><span class="partner-badge-nav">Official Odoo Partner</span></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="reveal delay-1">Transforming Ethiopian Businesses with <span>Smart ERP Solutions</span></h1>
+            <p class="reveal delay-2">LinkVibe bridges the gap between modern technology and local enterprise. As an official Odoo partner in Ethiopia, we streamline your operations, finance, and supply chain all in one vibe.</p>
+            <div class="cta-buttons reveal delay-3">
+                <a href="#contact" class="btn btn-primary">Book a Free Demo</a>
+                <a href="#services" class="btn btn-secondary">Explore Solutions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moving Infinite Partner Marquee Banner -->
+    <div class="partner-marquee-container">
+        <div class="marquee-track">
+            <!-- Group 1 -->
+            <div class="marquee-item">
+                <span>Strategic Enterprise Partner:</span>
+                <div class="odoo-logo-mock">odoo</div>
+                <span class="divider">|</span>
+                <span>Guaranteed Local Implementation & Support</span>
+            </div>
+            <div class="marquee-item">
+                <span class="divider">★</span>
+                <span>Strategic Enterprise Partner:</span>
+                <div class="odoo-logo-mock">odoo</div>
+                <span class="divider">|</span>
+                <span>Guaranteed Local Implementation & Support</span>
+            </div>
+            <!-- Group 2 -->
+            <div class="marquee-item">
+                <span class="divider">★</span>
+                <span>Strategic Enterprise Partner:</span>
+                <div class="odoo-logo-mock">odoo</div>
+                <span class="divider">|</span>
+                <span>Guaranteed Local Implementation & Support</span>
+            </div>
+            <div class="marquee-item">
+                <span class="divider">★</span>
+                <span>Strategic Enterprise Partner:</span>
+                <div class="odoo-logo-mock">odoo</div>
+                <span class="divider">|</span>
+                <span>Guaranteed Local Implementation & Support</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="section-title reveal">
+            <h2>Our Specialized Expertise</h2>
+            <p>Customized Odoo ERP implementations tailored perfectly for the Ethiopian market dynamics.</p>
+        </div>
+        <div class="grid">
+            <div class="card reveal delay-1">
+                <h3>Odoo ERP Implementation</h3>
+                <p>End-to-end deployment of modular ERP frameworks covering Accounting, HR, CRM, Inventory, and Manufacturing tailored to your workflow.</p>
+            </div>
+            <div class="card reveal delay-2">
+                <h3>Local Tax Compliance</h3>
+                <p>Custom configurations matching Ethiopian ERCA compliance standards, local currency handling (ETB), and specific local banking formats.</p>
+            </div>
+            <div class="card reveal delay-3">
+                <h3>Business Consulting</h3>
+                <p>We analyze your business architecture to optimize operational flow, ensuring you only pay for the Odoo modules you genuinely need.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-container">
+            <div class="about-text reveal">
+                <h2>Who Is LinkVibe?</h2>
+                <p>Based in Addis Ababa, LinkVibe is a premier technology consulting firm. We believe that technology should match the rhythm and vibe of the local business community. Our purpose is to drive digital transformation across Ethiopia.</p>
+                <p>Through our official partnership with <strong>Odoo</strong>, we bring world-class, open-source enterprise resource planning software directly to your doorstep, backed by a team of certified local engineers ready to deploy, customize, and support your journey.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-title reveal">
+            <h2>Let's Connect</h2>
+            <p>Ready to scale your business? Drop us a line and our system architects will get back to you.</p>
+        </div>
+        <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Thank you for reaching out to LinkVibe! We will contact you shortly.');" class="reveal delay-1">
+            <div class="form-group">
+                <label for="name">Company Name / Your Name</label>
+                <input type="text" id="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Business Email</label>
+                <input type="email" id="email" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="message">How can we help your business vibe with Odoo?</label>
+                <textarea id="message" rows="5" class="form-control" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; border: none; cursor: pointer;">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 LinkVibe. All Rights Reserved.</p>
+        <p class="location-badge">Addis Ababa, Ethiopia</p>
+    </footer>
+
+    <!-- INTERACTIVE CURSOR COMPANION -->
+    <div id="vibe-companion">
+        <div class="companion-bubble" id="companion-bubble">Hello! Vibe with me! ✨</div>
+        <div class="companion-avatar"></div>
+    </div>
+
+    <!-- DIGITAL RECEPTION DESK -->
+    <div id="reception-widget">
+        <button class="reception-btn" onclick="toggleReception()">
+            <div class="reception-pulse"></div>
+            Reception Active
+        </button>
+        <div class="reception-drawer" id="reception-drawer">
+            <div class="reception-header">
+                <h4>LinkVibe Reception</h4>
+                <p>Ask a quick question or book a session</p>
+                <button class="close-reception" onclick="toggleReception()">&times;</button>
+            </div>
+            <div class="reception-chat-container" id="chat-container">
+                <div class="chat-bubble bot">
+                    Hello! Welcome to LinkVibe Addis Ababa. How can we elevate your enterprise operations today?
+                </div>
+            </div>
+            <div class="reception-options">
+                <div class="option-btn" onclick="receptionAction('demo')">📅 Book a Demo</div>
+                <div class="option-btn" onclick="receptionAction('tax')">🇪🇹 Tax / ERCA</div>
+                <div class="option-btn" onclick="receptionAction('pricing')">💰 Odoo Pricing</div>
+                <div class="option-btn" onclick="receptionAction('support')">🔧 Local Support</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Mobile Navigation, Animations, Mascot, and Reception -->
+    <script>
+        // 1. Mobile Navigation Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuBtn.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuBtn.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // 2. Smooth Scroll Reveal (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+        // Force trigger for elements above fold
+        setTimeout(() => {
+            document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('active'));
+        }, 100);
+
+
+        // 3. Animated Cursor Follower (VibeBuddy)
+        const companion = document.getElementById('vibe-companion');
+        const bubble = document.getElementById('companion-bubble');
+        
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let compX = mouseX;
+        let compY = mouseY;
+
+        // Tracks pointer with easing lag for smooth behavior
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCompanion() {
+            // Easing formula for smooth lagging drag effect
+            compX += (mouseX - compX) * 0.08;
+            compY += (mouseY - compY) * 0.08;
+            
+            // Render offsets so the buddy floats nicely near the cursor
+            companion.style.left = `${compX + 45}px`;
+            companion.style.top = `${compY + 30}px`;
+            
+            requestAnimationFrame(animateCompanion);
+        }
+        animateCompanion();
+
+        // Dynamically suggest context-aware texts depending on hover states
+        const customTooltips = [
+            { selector: '.hero', text: "Let's explore modern ERP solutions! 🚀" },
+            { selector: '#services', text: "Odoo handles your ERP, HR, and inventory beautifully! 📦" },
+            { selector: '#about', text: "We're certified local Odoo engineers in Addis! 🇪🇹" },
+            { selector: '#contact', text: "Let's chat! Leave your message below. 📬" },
+            { selector: '.logo', text: "LinkVibe Home Base" },
+            { selector: '.card', text: "Double-check our specialized modules! ⚡" }
+        ];
+
+        let bubbleTimeout;
+        function showBubble(text) {
+            clearTimeout(bubbleTimeout);
+            bubble.textContent = text;
+            bubble.classList.add('visible');
+            bubbleTimeout = setTimeout(() => {
+                bubble.classList.remove('visible');
+            }, 3500);
+        }
+
+        // Show welcome bubble immediately
+        setTimeout(() => showBubble("Welcome to LinkVibe! 👋"), 1200);
+
+        customTooltips.forEach(item => {
+            const elements = document.querySelectorAll(item.selector);
+            elements.forEach(el => {
+                el.addEventListener('mouseenter', () => showBubble(item.text));
+            });
+        });
+
+
+        // 4. Digital Reception Desk Controller
+        const drawer = document.getElementById('reception-drawer');
+        const chatContainer = document.getElementById('chat-container');
+
+        function toggleReception() {
+            drawer.classList.toggle('active');
+        }
+
+        function appendMessage(text, sender) {
+            const msg = document.createElement('div');
+            msg.className = `chat-bubble ${sender}`;
+            msg.textContent = text;
+            chatContainer.appendChild(msg);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function receptionAction(actionType) {
+            if (actionType === 'demo') {
+                appendMessage("📅 I'd like to book a free demo Session.", "user");
+                setTimeout(() => {
+                    appendMessage("Excellent choice! Please scroll slightly down to fill out our quick contact form, and a certified architect will organize a live sandbox trial matching your workspace.", "bot");
+                }, 800);
+            } else if (actionType === 'tax') {
+                appendMessage("🇪🇹 Is Odoo compliant with ERCA standards?", "user");
+                setTimeout(() => {
+                    appendMessage("Absolutely! Our specialized localization engine perfectly maps to ERCA standards, handles Ethiopian Birr (ETB), VAT reporting, and withholding tax natively.", "bot");
+                }, 800);
+            } else if (actionType === 'pricing') {
+                appendMessage("💰 How does Odoo subscription pricing work?", "user");
+                setTimeout(() => {
+                    appendMessage("Odoo features a highly budget-friendly, user-based monthly license. Combined with LinkVibe's modular integration, you only pay for operations you actually use!", "bot");
+                }, 800);
+            } else if (actionType === 'support') {
+                appendMessage("🔧 Do you provide continuous local support?", "user");
+                setTimeout(() => {
+                    appendMessage("Yes, 100%! We are based on-site in Addis Ababa. We offer 24/7 dedicated SLAs, continuous system health audits, and in-person staff training.", "bot");
+                }, 800);
+            }
+        }
+    </script>
+</body>
+</html>
